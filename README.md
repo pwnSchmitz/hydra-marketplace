@@ -304,16 +304,6 @@ taskkill /PID ТВОЙ_PID /F
 
 ---
 
-## 📄 Лицензия
-
-Private. Все права защищены.
-
-© 2026 HYDRA Marketplace.
-
----
-
-## 👨‍💻 Автор
-
+## 👨‍💻 Авторы
 **pwnSchmitz**
-
 **vkusno143**
