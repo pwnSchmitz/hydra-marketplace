@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  login     String   @unique
+  password  String   
+  email     String   @unique
+  balance   Decimal  @default(0.00)
+  role      String   @default("USER") // USER, ADMIN, MODERATOR
+  createdAt DateTime @default(now())
+  
+  orders    Order[]
+  reviews   Review[]
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  title       String
+  price       Decimal
+  description String?
+  imageUrl    String?
+  shopId      Int
+  shop        Shop     @relation(fields: [shopId], references: [id])
+  reviews     Review[]
+}
+
+model Shop {
+  id          Int       @id @default(autoincrement())
+  name        String    @unique
+  rating      Float     @default(0.0)
+  products    Product[]
+}
+
+model Order {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  user        User     @relation(fields: [userId], references: [id])
+  totalAmount Decimal
+  status      String   @default("PENDING") // PENDING, PAID, COMPLETED
+  createdAt   DateTime @default(now())
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  productId Int
+  product   Product  @relation(fields: [productId], references: [id])
+  rating    Int      // 1-5
+  text      String?
+  createdAt DateTime @default(now())
+}

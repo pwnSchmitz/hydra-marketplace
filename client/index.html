@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HYDRA | Маркетплейс</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo-area">
+                <img src="assets/logo.png" alt="H" class="logo-img">
+                <span class="logo-text">HYDRA</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link active">Каталог</a>
+                <a href="#sale" class="nav-link">Акции 🔥</a>
+                <a href="#delivery" class="nav-link">Доставка</a>
+                <a href="#guarantee" class="nav-link">Гарантии</a>
+            </nav>
+            <div class="user-actions">
+                <div class="balance-display" id="balanceDisplay">— ₽</div>
+                <a href="profile.html" class="btn-login">Профиль</a>
+                <button class="btn-ghost" id="logoutBtn">Выйти</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="search-bar">
+            <input type="text" class="search-input" id="searchInput" placeholder="Поиск товаров, магазинов...">
+            <button class="search-btn" id="searchBtn">Найти</button>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">🚀</span>
+                <div class="feature-title">Моментальная доставка</div>
+                <div class="feature-desc">Автоматическая выдача 24/7</div>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🛡️</span>
+                <div class="feature-title">Garant Service</div>
+                <div class="feature-desc">Защита сделки до получения</div>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">💎</span>
+                <div class="feature-title">Проверенные продавцы</div>
+                <div class="feature-desc">Только верифицированные магазины</div>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🎁</span>
+                <div class="feature-title">Система скидок</div>
+                <div class="feature-desc">Кэшбэк до 10% с покупки</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Каталог товаров</h2>
+        <div class="products-grid" id="productsContainer">
+            <div class="loader"></div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Покупателям</h4>
+                <a href="#">Как купить</a>
+                <a href="#">Пополнение баланса</a>
+                <a href="#">Возврат средств</a>
+            </div>
+            <div class="footer-col">
+                <h4>Продавцам</h4>
+                <a href="#">Стать продавцом</a>
+                <a href="#">Тарифы</a>
+                <a href="#">API документация</a>
+            </div>
+            <div class="footer-col">
+                <h4>Платформа</h4>
+                <a href="#">О нас</a>
+                <a href="#">Правила сервиса</a>
+                <a href="#">Конфиденциальность</a>
+            </div>
+            <div class="footer-col">
+                <h4>Поддержка</h4>
+                <a href="#">Центр помощи</a>
+                <a href="#">Telegram Bot</a>
+                <a href="#">Сообщить о баге</a>
+            </div>
+        </div>
+        <div class="copyright">© 2026 HYDRA Marketplace. All rights reserved.</div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
