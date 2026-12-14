@@ -316,8 +316,8 @@ HYDRA Marketplace — это веб-приложение типа B2C/B2B, ре�
 
 ## 👨‍💻 Автор
 
-**pwnSchmitz**
-**vkusno143**
-**howardOfficial**
+- **pwnSchmitz**
+- **vkusno143**
+- **howardOfficial**
 
 ---
