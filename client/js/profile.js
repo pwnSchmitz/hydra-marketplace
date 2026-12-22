@@ -15,6 +15,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
         const me = await Api.get('/user/me');
         document.getElementById('profileGreeting').textContent = `Добро пожаловать, ${me.login}`;
+        const role = document.createElement('p');
+        const labels = { USER: 'Покупатель', SELLER: 'Продавец', ADMIN: 'Администратор' };
+        role.textContent = labels[me.role] || 'Покупатель';
+        document.getElementById('profileGreeting').after(role);
+        if (['SELLER', 'ADMIN'].includes(me.role)) {
+            Api.get('/user/dashboard').then(stats => {
+                role.textContent += ' · Товаров: ' + stats.products + ' · Магазинов: ' + stats.shops;
+                if (stats.users !== undefined) {
+                    role.textContent += ' · Пользователей: ' + stats.users + ' · Заказов: ' + stats.orders;
+                }
+            }).catch(() => showToast('Статистика недоступна', true));
+        }
         document.getElementById('headerLogin').textContent = me.login;
         document.getElementById('avatarLetter').textContent = me.login[0].toUpperCase();
         document.getElementById('financeBalance').textContent = Number(me.balance).toLocaleString('ru') + ' ₽';

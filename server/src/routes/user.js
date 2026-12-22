@@ -239,4 +239,23 @@ router.post('/orders', authMiddleware, async (req, res) => {
     }
 });
 
+router.get('/dashboard', authMiddleware, async (req, res) => {
+    try {
+        const user = await prisma.user.findUnique({
+            where: { id: req.userId }, select: { role: true }
+        });
+        if (!user) return res.status(401).json({ error: 'Войдите снова' });
+        if (!['SELLER', 'ADMIN'].includes(user.role)) {
+            return res.status(403).json({ error: 'Нет доступа' });
+        }
+        const stats = { products: await prisma.product.count(), shops: await prisma.shop.count() };
+        if (user.role === 'ADMIN') {
+            stats.users = await prisma.user.count();
+            stats.orders = await prisma.order.count();
+        }
+        res.json(stats);
+    } catch {
+        res.status(500).json({ error: 'Статистика недоступна' });
+    }
+});
 module.exports = router;

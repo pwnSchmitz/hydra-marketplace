@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken');
-const SECRET_KEY = process.env.JWT_SECRET || 'super_secret_hydra_key_2026';
+const SECRET_KEY = require('../session');
 
 module.exports = (req, res, next) => {
     const authHeader = req.headers.authorization;
@@ -13,6 +13,6 @@ module.exports = (req, res, next) => {
         req.userRole = decoded.role;
         next();
     } catch (e) {
-        res.status(403).json({ error: 'Invalid or expired token' });
+        res.status(401).json({ error: 'Invalid or expired token' });
     }
 };

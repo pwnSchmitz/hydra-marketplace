@@ -13,7 +13,7 @@ model User {
   password  String   
   email     String   @unique
   balance   Decimal  @default(0.00)
-  role      String   @default("USER") // USER, ADMIN, MODERATOR
+  role      String   @default("USER") // USER, SELLER, ADMIN, MODERATOR
   createdAt DateTime @default(now())
   
   orders    Order[]
@@ -26,6 +26,7 @@ model Product {
   price       Decimal
   description String?
   imageUrl    String?
+  isSale      Boolean  @default(false)
   shopId      Int
   shop        Shop     @relation(fields: [shopId], references: [id])
   reviews     Review[]

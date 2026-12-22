@@ -1,9 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('✅ Login page loaded');
 
     // Если уже авторизован — редирект
     if (localStorage.getItem('token')) {
-        console.log('🔑 Token found → redirect to index');
         window.location.href = 'index.html';
         return;
     }
@@ -40,7 +38,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (loginForm) {
         loginForm.addEventListener('submit', async (e) => {
             e.preventDefault(); // ← ВАЖНО: отменяем стандартный сабмит
-            console.log('📤 Login submit triggered');
 
             const btn = document.getElementById('loginSubmit');
             const login = document.getElementById('loginInput').value.trim();
@@ -56,22 +53,18 @@ document.addEventListener('DOMContentLoaded', () => {
             errorBox.classList.remove('show');
 
             try {
-                console.log('🌐 Fetching http://localhost:3000/api/auth/login');
                 const response = await fetch('http://localhost:3000/api/auth/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ login, password })
                 });
 
-                console.log('📥 Response status:', response.status);
                 const data = await response.json();
-                console.log('📦 Response data:', data);
 
                 if (response.ok) {
                     localStorage.setItem('token', data.token);
                     localStorage.setItem('userId', String(data.userId));
-                    console.log('✅ Token saved → redirect');
-                    window.location.href = 'index.html';
+                    window.location.href = data.role === 'USER' ? 'index.html' : 'profile.html';
                 } else {
                     showError(data.error || 'Ошибка входа');
                     btn.disabled = false;
@@ -92,7 +85,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (registerForm) {
         registerForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            console.log('📤 Register submit triggered');
 
             const btn = document.getElementById('regSubmit');
             const login = document.getElementById('regLogin').value.trim();
@@ -109,22 +101,18 @@ document.addEventListener('DOMContentLoaded', () => {
             errorBox.classList.remove('show');
 
             try {
-                console.log('🌐 Fetching http://localhost:3000/api/auth/register');
                 const response = await fetch('http://localhost:3000/api/auth/register', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ login, password, email })
+                    body: JSON.stringify({ login, password, email, role: document.getElementById('regRole').value })
                 });
 
-                console.log('📥 Response status:', response.status);
                 const data = await response.json();
-                console.log('📦 Response data:', data);
 
                 if (response.ok) {
                     localStorage.setItem('token', data.token);
                     localStorage.setItem('userId', String(data.userId));
-                    console.log('✅ Registered → redirect');
-                    window.location.href = 'index.html';
+                    window.location.href = data.role === 'USER' ? 'index.html' : 'profile.html';
                 } else {
                     showError(data.error || 'Ошибка регистрации');
                     btn.disabled = false;

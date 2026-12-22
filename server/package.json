@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "nodemon src/app.js",
     "start": "node src/app.js",
+    "create-admin": "node prisma/create-admin.js",
     "seed": "node prisma/seed.js"
   },
   "dependencies": {

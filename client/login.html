@@ -38,6 +38,13 @@
             <!-- Форма регистрации -->
             <form id="registerForm" class="auth-form hidden">
                 <div class="form-group">
+                    <label for="regRole">Тип аккаунта</label>
+                    <select id="regRole">
+                        <option value="USER">Покупатель</option>
+                        <option value="SELLER">Продавец</option>
+                    </select>
+                </div>
+                <div class="form-group">
                     <label>Логин</label>
                     <input type="text" id="regLogin" placeholder="min 3 символа" required>
                 </div>
