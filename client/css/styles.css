@@ -227,3 +227,4 @@ ul { list-style: none; }
     .footer-grid { grid-template-columns: repeat(2, 1fr); }
     .stat-row { flex-direction: column; }
 }
+.order-card { flex-wrap:wrap; gap:12px; overflow-wrap:anywhere; }

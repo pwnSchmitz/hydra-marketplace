@@ -1,3 +1,9 @@
+function escapeText(value) {
+    const node = document.createElement('span');
+    node.textContent = value;
+    return node.innerHTML;
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
     if (!requireAuth()) return;
 
@@ -51,7 +57,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <strong>${r.product?.title || 'Товар #' + r.productId}</strong>
                     <span class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
                 </div>
-                <p style="color:var(--text-muted);font-size:0.9rem;">${r.text || 'Без текста'}</p>
+                <p style="color:var(--text-muted);font-size:0.9rem;">${escapeText(r.text || 'Без текста')}</p>
                 <small style="color:#555;">${new Date(r.createdAt).toLocaleDateString('ru')}</small>
             </div>
         `).join('') : '<div class="empty-msg">Пока нет отзывов</div>';
@@ -66,6 +72,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             <div class="order-card">
                 <div>
                     <strong>Заказ #${o.id}</strong>
+                    ${o.productTitle ? `<p>${escapeText(o.productTitle)} × ${o.quantity}</p>
+                    <small>${o.delivery === 'courier' ? 'Курьер · ' + escapeText(o.address) :
+                        o.delivery === 'pickup' ? 'Самовывоз · Саратов, ул. Московская, 10' : 'Электронная выдача'}
+                    ${o.arrival ? ' · ориентировочно ' + new Date(o.arrival).toLocaleDateString('ru') : ''}</small>` : ''}
                     <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">
                         ${new Date(o.createdAt).toLocaleString('ru')}
                     </div>
@@ -115,4 +125,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!amt || amt < 100) return showToast('Минимум 100 ₽', true);
         showToast(`Заявка на пополнение ${amt} ₽ отправлена`);
     });
+});
+document.addEventListener('DOMContentLoaded', () => {
+    for (const tab of document.querySelectorAll('[data-tab]')) {
+        if (location.hash === '#' + tab.dataset.tab) tab.click();
+    }
 });

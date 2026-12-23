@@ -38,11 +38,13 @@ document.addEventListener('DOMContentLoaded', () => {
     filters.querySelectorAll('button').forEach(button =>
         button.onclick = () => selectMode(button.dataset.mode));
     sort.onchange = render;
-    document.querySelector('a[href="#sale"]').onclick = event => {
-        event.preventDefault();
-        selectMode('sale');
-        heading.scrollIntoView();
-    };
+    for (const link of document.querySelectorAll('a[href="#sale"], a[href="#saved"]')) {
+        link.onclick = event => {
+            event.preventDefault();
+            selectMode(link.hash.slice(1));
+            heading.scrollIntoView();
+        };
+    }
 
     function render() {
         const visible = products.filter(p => mode === 'all' ||
@@ -94,16 +96,9 @@ document.addEventListener('DOMContentLoaded', () => {
             else updateHeart();
         };
         const buy = el.querySelector('.btn-buy');
-        buy.onclick = async () => {
-            buy.disabled = true;
-            try {
-                await Api.post('/user/orders', {productId: product.id});
-                showToast('Заказ создан! Проверьте профиль.');
-            } catch (error) {
-                showToast(error.message, true);
-            } finally {
-                buy.disabled = false;
-            }
+        buy.textContent = 'Подробнее';
+        el.onclick = event => {
+            if (!event.target.closest('.heart')) openProduct(product);
         };
         return el;
     }
@@ -131,6 +126,6 @@ document.addEventListener('DOMContentLoaded', () => {
     Api.get('/user/me').then(me => {
         document.querySelector('#balanceDisplay').textContent = Number(me.balance).toLocaleString('ru-RU') + ' ₽';
     }).catch(() => {});
-    if (location.hash === '#sale') selectMode('sale');
+    if (location.hash === "#sale") selectMode("sale");
     search();
 });

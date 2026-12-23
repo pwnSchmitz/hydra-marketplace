@@ -19,7 +19,6 @@
                 <a href="index.html" class="nav-link active">Каталог</a>
                 <a href="#sale" class="nav-link">Акции 🔥</a>
                 <a href="#delivery" class="nav-link">Доставка</a>
-                <a href="#guarantee" class="nav-link">Гарантии</a>
             </nav>
             <div class="user-actions">
                 <div class="balance-display" id="balanceDisplay">— ₽</div>
@@ -31,71 +30,83 @@
 
     <main class="container">
         <div class="search-bar">
-            <input type="text" class="search-input" id="searchInput" placeholder="Поиск товаров, магазинов...">
+            <input type="text" class="search-input" id="searchInput" placeholder="Поиск товаров">
             <button class="search-btn" id="searchBtn">Найти</button>
         </div>
 
-        <div class="features-grid">
-            <div class="feature-card">
-                <span class="feature-icon">🚀</span>
-                <div class="feature-title">Моментальная доставка</div>
-                <div class="feature-desc">Автоматическая выдача 24/7</div>
+        <section class="promo" aria-label="Подборки товаров">
+            <button id="offer"><strong></strong><span></span><img alt=""></button>
+            <div class="controls">
+                <button aria-label="Предыдущий баннер" id="prev">‹</button>
+                <span id="counter"></span>
+                <button aria-label="Следующий баннер" id="next">›</button>
+                <button aria-label="Приостановить" id="pause">Ⅱ</button>
             </div>
-            <div class="feature-card">
-                <span class="feature-icon">🛡️</span>
-                <div class="feature-title">Garant Service</div>
-                <div class="feature-desc">Защита сделки до получения</div>
-            </div>
-            <div class="feature-card">
-                <span class="feature-icon">💎</span>
-                <div class="feature-title">Проверенные продавцы</div>
-                <div class="feature-desc">Только верифицированные магазины</div>
-            </div>
-            <div class="feature-card">
-                <span class="feature-icon">🎁</span>
-                <div class="feature-title">Система скидок</div>
-                <div class="feature-desc">Кэшбэк до 10% с покупки</div>
-            </div>
-        </div>
-
-        <h2 class="section-title">Каталог товаров</h2>
-        <div class="products-grid" id="productsContainer">
-            <div class="loader"></div>
-        </div>
+        </section>
+        <h2 class="section-title" id="catalog">Каталог товаров</h2>
+        <div class="products-grid" id="productsContainer"></div>
     </main>
 
     <footer class="footer">
         <div class="footer-grid">
-            <div class="footer-col">
-                <h4>Покупателям</h4>
-                <a href="#">Как купить</a>
-                <a href="#">Пополнение баланса</a>
-                <a href="#">Возврат средств</a>
-            </div>
-            <div class="footer-col">
-                <h4>Продавцам</h4>
-                <a href="#">Стать продавцом</a>
-                <a href="#">Тарифы</a>
-                <a href="#">API документация</a>
-            </div>
-            <div class="footer-col">
-                <h4>Платформа</h4>
-                <a href="#">О нас</a>
-                <a href="#">Правила сервиса</a>
-                <a href="#">Конфиденциальность</a>
-            </div>
-            <div class="footer-col">
-                <h4>Поддержка</h4>
-                <a href="#">Центр помощи</a>
-                <a href="#">Telegram Bot</a>
-                <a href="#">Сообщить о баге</a>
+            <div class="footer-col"><h4>HYDRA</h4><a href="#catalog">Каталог</a><a href="#sale">Акции</a></div>
+            <div class="footer-col"><h4>Покупателям</h4><a href="#delivery">Доставка и самовывоз</a><a href="#saved">Избранное</a></div>
+            <div class="footer-col"><h4>Личный кабинет</h4><a href="profile.html#orders">Мои заказы</a><a href="profile.html#reviews">Мои отзывы</a></div>
+            <div class="footer-col"><h4>Помощь</h4><a href="#help">Как оформить заказ</a><a href="profile.html#settings">Настройки профиля</a></div>
+        </div>
+    </footer>
+    <dialog id="shipping" aria-labelledby="deliveryTitle">
+        <button class="close" aria-label="Закрыть">×</button>
+        <h2 id="deliveryTitle">Доставка по Саратову</h2>
+        <p>Самовывоз завтра бесплатно. Учебный пункт выдачи — ул. Московская, 10.</p>
+        <p>Курьер через два дня — 299 ₽ за заказ. Укажите улицу, дом и квартиру при оформлении.</p>
+        <p>Для цифровых товаров адрес не нужен. В учебном режиме оплата, отправка и выдача ключей не выполняются.</p>
+        <h3>Как оформить заказ</h3>
+        <p>Откройте товар, выберите количество и способ получения. Подтвердите заказ и проверьте его в профиле.</p>
+    </dialog>
+    <dialog id="details" aria-labelledby="title">
+        <button class="close" aria-label="Закрыть">×</button>
+        <div class="detail-grid">
+            <img id="photo" alt="">
+            <div>
+                <small id="shop"></small>
+                <h2 id="title"></h2>
+                <a href="#opinions" id="score"></a>
+                <p id="description"></p>
+                <strong id="cost"></strong>
+                <form id="checkout">
+                    <div class="stepper">
+                        <button type="button" id="minus" aria-label="Уменьшить">−</button>
+                        <output id="qty">1</output>
+                        <button type="button" id="plus" aria-label="Увеличить">+</button>
+                    </div>
+                    <label>Способ получения<select id="method"></select></label>
+                    <input id="address" placeholder="Саратов, улица, дом, квартира" aria-label="Адрес в Саратове" minlength="5" maxlength="200" hidden>
+                    <small id="estimate"></small>
+                    <button class="btn-buy" id="confirm"></button>
+                    <small>Учебный заказ без списания денег и отправки.</small>
+                    <output id="orderMessage"></output>
+                </form>
             </div>
         </div>
-        <div class="copyright">© 2026 HYDRA Marketplace. All rights reserved.</div>
-    </footer>
-
+        <section id="opinions">
+            <h3>Отзывы покупателей</h3>
+            <form id="feedback">
+                <select id="rating" aria-label="Оценка">
+                    <option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option>
+                    <option value="2">2 ★</option><option value="1">1 ★</option>
+                </select>
+                <textarea id="comment" maxlength="500" required placeholder="Что понравилось? Что можно улучшить?" aria-label="Отзыв"></textarea>
+                <button class="btn-buy">Оставить отзыв</button>
+            </form>
+            <small>Другие покупатели увидят отзыв без вашего имени. Один отзыв на товар.</small>
+            <output id="notice"></output>
+            <div id="comments"></div>
+        </section>
+    </dialog>
     <script src="js/api.js"></script>
     <script src="js/auth.js"></script>
+    <script src="js/store.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

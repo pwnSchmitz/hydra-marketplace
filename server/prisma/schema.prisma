@@ -43,6 +43,11 @@ model Order {
   id          Int      @id @default(autoincrement())
   userId      Int
   user        User     @relation(fields: [userId], references: [id])
+  productTitle String?
+  quantity     Int @default(1)
+  delivery     String?
+  address      String?
+  arrival      DateTime?
   totalAmount Decimal
   status      String   @default("PENDING") // PENDING, PAID, COMPLETED
   createdAt   DateTime @default(now())

@@ -132,7 +132,7 @@ router.post('/reviews', authMiddleware, async (req, res) => {
         });
 
         if (existing) {
-            return res.status(400).json({ error: 'You already reviewed this product' });
+            return res.status(400).json({ error: 'Вы уже оставляли отзыв об этом товаре' });
         }
 
         const review = await prisma.review.create({
@@ -226,12 +226,32 @@ router.get('/stats', authMiddleware, async (req, res) => {
 // POST /api/user/orders — создать заказ
 router.post('/orders', authMiddleware, async (req, res) => {
     try {
-        const { productId } = req.body;
-        const product = await prisma.product.findUnique({ where: { id: productId } });
+        const input = z.object({
+            productId: z.number().int().positive(),
+            quantity: z.number().int().min(1).max(20).default(1),
+            delivery: z.enum(['pickup', 'courier', 'digital']),
+            address: z.string().trim().max(200).default('')
+        }).safeParse(req.body);
+        if (!input.success) return res.status(400).json({ error: 'Проверьте параметры заказа' });
+        const { productId, quantity, delivery, address } = input.data;
+        const product = await prisma.product.findUnique({
+            where: { id: productId }, include: { shop: true }
+        });
         if (!product) return res.status(404).json({ error: 'Product not found' });
 
+        const digital = ['Digital Key', 'GameHub'].includes(product.shop.name);
+        if (digital !== (delivery === 'digital') || (delivery === 'courier' && address.length < 5)) {
+            return res.status(400).json({ error: 'Проверьте способ доставки и адрес' });
+        }
+        const days = delivery === 'courier' ? 2 : 1;
+        const fee = delivery === 'courier' ? 299 : 0;
         const order = await prisma.order.create({
-            data: { userId: req.userId, totalAmount: product.price, status: 'PENDING' }
+            data: {
+                userId: req.userId, productTitle: product.title, quantity, delivery,
+                address: delivery === 'courier' ? address : null,
+                arrival: digital ? null : new Date(Date.now() + days * 86400000),
+                totalAmount: product.price.mul(quantity).plus(fee), status: 'PENDING'
+            }
         });
         res.status(201).json(order);
     } catch (e) {

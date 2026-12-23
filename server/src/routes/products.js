@@ -33,7 +33,10 @@ router.get('/:id', authMiddleware, async (req, res) => {
     try {
         const product = await prisma.product.findUnique({
             where: { id: Number(req.params.id) },
-            include: { shop: true, reviews: true }
+            include: { shop: true, reviews: {
+                select: { rating: true, text: true, createdAt: true },
+                orderBy: { createdAt: 'desc' }
+            } }
         });
         if (!product) return res.status(404).json({ error: 'Not found' });
         res.json(product);
